@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+</head>
+<body>
+    <h1>Lista de Equipos</h1>
+    <a href="/equipos/nuevo">Nuevo Equipo</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tipo de Equipo</th>
+                <th>Marca</th>
+                <th>Numero de Serie</th>
+                <th>Estado Operativo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% equipos.forEach(e =>{ %>
+                <tr>
+                    <td><%= e.id%></td>
+                    <td><%= e.tipo_equipo%></td>
+                    <td><%= e.marca%></td>
+                    <td><%= e.numero_serie%></td>
+                    <td><%= e.estado_operativo%></td>
+                    <td>
+                        <a href="/equipos/<%= e.id %>">Editar</a>
+
+                        <form action="/equipos/<%= e.id %>?_method=DELETE" method="POST" style="display:inline;">
+                            <button type="submit" onclick="return confirm('¿Seguro que deseas eliminarlo?')">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>
